@@ -202,6 +202,8 @@
   }
   .speech::after { content: ''; position: absolute; left: 22px; top: 100%; border: 9px solid transparent; border-top-color: #e0b94f; }
   .critter { z-index: 4; touch-action: manipulation; }
+  .hero .critter { position: absolute; font-size: 38px; }
+  .hero .critter .bubble { font-size: 14px; }
   @keyframes plead {
     0%,100% { transform: rotate(0) translateY(0); }
     15% { transform: rotate(-5deg) translateY(-6px); }
@@ -304,17 +306,16 @@
 
   // animals that beg with you (tap them!)
   const critters = [
-    { e: '🐶', x: 4,  lines: ['pls send 🥺', 'woof = yes 💕', 'he misses your pics!'] },
-    { e: '🐱', x: 82, lines: ['meow (send them)', 'he was wrong lol', 'click yes 👀'] },
-    { e: '🐰', x: 24, lines: ['hop hop, yes pls', 'you looked so cute!', '🥕 for a photo?'] },
-    { e: '🐼', x: 64, lines: ['panda approves yes', 'give him a chance', 'bamboo deal? 🎋'] },
-    { e: '🐥', x: 45, lines: ['cheep! send!', 'tiny bird, big plea', 'peep peep 📸'] },
+    { e: '🐶', pos: 'left:-62px;bottom:6%',  lines: ['pls send 🥺', 'woof = yes 💕', 'he misses your pics!'] },
+    { e: '🐱', pos: 'right:-62px;bottom:6%', lines: ['meow (send them)', 'he was wrong lol', 'click yes 👀'] },
+    { e: '🐰', pos: 'left:-58px;top:38%', lines: ['hop hop, yes pls', 'you looked so cute!', '🥕 for a photo?'] },
+    { e: '🐼', pos: 'right:-58px;top:38%', lines: ['panda approves yes', 'give him a chance', 'bamboo deal? 🎋'] },
+    { e: '🐥', pos: 'left:-46px;top:6%', lines: ['cheep! send!', 'tiny bird, big plea', 'peep peep 📸'] },
   ];
   critters.forEach((c, i) => {
     const el = document.createElement('div');
     el.className = 'critter';
-    el.style.left = c.x + 'vw';
-    el.style.bottom = rand(3, 9) + 'vh';
+    el.style.cssText = c.pos;
     el.style.animationDelay = (i * 0.25) + 's';
     el.innerHTML = c.e + '<div class="bubble"></div>';
     let n = 0;
@@ -326,7 +327,7 @@
     };
     el.addEventListener('pointerdown', talk);
     el.addEventListener('mouseenter', talk);
-    document.body.appendChild(el);
+    document.querySelector('.hero').appendChild(el);
     // random chatter
     setInterval(() => { if (Math.random() < 0.35) talk(); }, rand(4000, 7000));
   });
