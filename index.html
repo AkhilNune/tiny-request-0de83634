@@ -331,15 +331,17 @@
     document.querySelector('.hero').appendChild(el);
     return el;
   });
-  function allTalk() {
-    critterEls.forEach(el => {
-      el.querySelector('.bubble').textContent = el._lines[lineIdx % el._lines.length];
-      el.classList.add('talk');
-    });
-    lineIdx++;
+  let turn = 0;
+  function allTalk() { // one animal at a time, taking turns
+    critterEls.forEach(el => el.classList.remove('talk'));
+    const el = critterEls[turn % critterEls.length];
+    el.querySelector('.bubble').textContent = el._lines[lineIdx % el._lines.length];
+    el.classList.add('talk');
+    turn++;
+    if (turn % critterEls.length === 0) lineIdx++;
   }
   allTalk(); // start right away
-  let critterTimer = setInterval(allTalk, 2600); // same steady pace as his speech bubble
+  let critterTimer = setInterval(allTalk, 2000); // each animal gets its turn at a steady pace
 
   /* ---------- he keeps asking ---------- */
   const pleas = ['photos pleaseee 🥺📸', 'I was wrong, sorry 😔', 'pretty please? 🙏', 'just one more time? 📸',
